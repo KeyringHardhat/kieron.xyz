@@ -58,3 +58,28 @@ Other zone settings: SSL/TLS mode **Full** (automatic mode on); Always Use HTTPS
 1. Pages: set the source back to branch `gh-pages` `/` and the custom domain to `cv.kieron.xyz`.
 2. Cloudflare: restore the records in the table above and remove the `cv.kieron.xyz` redirect rule.
 3. The old site is intact on the `gh-pages` branch.
+
+## After the cutover (1 December 2026)
+
+GitHub:
+
+- Repository renamed to `KeyringHardhat/kieron.xyz`; default branch `main`; Website field `https://kieron.xyz/`.
+- Pages build type `workflow` (deployed by `.github/workflows/deploy.yml`), custom domain `kieron.xyz`.
+- `github-pages` environment allows deployments from `main` as well as `gh-pages`.
+- `gh-pages` branch left in place, untouched.
+
+Cloudflare:
+
+| Change | From | To |
+| --- | --- | --- |
+| `kieron.xyz` A (proxied) | `15.197.148.33` | `185.199.108.153` |
+| `kieron.xyz` A (proxied) | `3.33.130.190` | `185.199.109.153` |
+
+Redirect rules added (both 301, in this order):
+
+1. "cv.kieron.xyz assets to kieron.xyz": `http*://cv.kieron.xyz/assets/*` → `https://kieron.xyz/assets/${2}`, query string preserved.
+2. "cv.kieron.xyz to kieron.xyz/cv/": `http*://cv.kieron.xyz/*` → `https://kieron.xyz/cv/`.
+
+The `cv.kieron.xyz` CNAME stays (proxied) so the rules have something to fire on.
+
+Not yet done: redirecting plain HTTP to HTTPS on `kieron.xyz`, and a `www.kieron.xyz` record with a redirect to the root.
