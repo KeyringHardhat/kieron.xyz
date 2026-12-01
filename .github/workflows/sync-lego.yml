@@ -1,0 +1,45 @@
+name: Update LEGO catalogue
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/collection.json'
+      - 'scripts/lego/**'
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: lego-catalogue
+  cancel-in-progress: false
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # No dependencies to install: the script only uses Node's standard library.
+      # If the download fails this step fails and the existing catalogue file is left as it is.
+      - run: node scripts/lego/catalogue.ts
+      - name: Commit changes and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/generated/lego-catalogue.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'data: update LEGO catalogue'
+            git pull --rebase --quiet
+            git push
+            # A push made with the workflow token does not start other workflows, so ask for the deploy.
+            gh workflow run deploy.yml --ref main
+          fi

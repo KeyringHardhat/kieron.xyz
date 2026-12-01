@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import collection from '../../data/collection.json';
 import example from '../../data/provisional/lego-example.json';
+import generated from '../../data/generated/lego-catalogue.json';
 import {
   collectionStats,
   formatWait,
@@ -9,14 +11,20 @@ import {
   monthsSince,
   oldestWaiting,
   type Catalogue,
+  type Collection,
   type OwnedSet,
 } from '../lib/lego';
 
-const entries = joinCollection(example.owned as OwnedSet[], example.catalogue as Catalogue);
+const mine = collection as Collection;
+// Until the real collection is filled in, show example sets, clearly labelled.
+const isExample = mine.owned.length === 0;
+const catalogue = generated.sets as Catalogue;
+const entries = joinCollection(isExample ? (example.owned as OwnedSet[]) : mine.owned, catalogue);
 const stats = collectionStats(entries);
 const cupboard = entries.filter((entry) => inCupboard(entry.status));
 const inProgress = entries.filter((entry) => entry.status === 'in_progress');
 const built = entries.filter((entry) => entry.status === 'built');
+const wishlist = mine.wishlist.map((item) => ({ ...item, catalogue: catalogue[item.set] }));
 const oldest = oldestWaiting(entries);
 const number = (value: number | null) => (value === null ? 'unknown' : value.toLocaleString('en-GB'));
 const statusLabel = { sealed: 'Sealed', opened: 'Opened, unbuilt', in_progress: 'In progress', built: 'Built' };
@@ -25,18 +33,30 @@ const statusLabel = { sealed: 'Sealed', opened: 'Opened, unbuilt', in_progress: 
 <Base title="LEGO" description="Kieron's LEGO collection and the cupboard of shame.">
   <h1>LEGO</h1>
 
-  <div class="notice">
-    <p>
-      <strong>Example data.</strong> These sets are stand-ins so the page design can be reviewed. They are not my
-      collection, and the numbers below are not real.
-    </p>
-  </div>
+  {
+    isExample && (
+      <div class="notice">
+        <p>
+          <strong>Example data.</strong> These sets are stand-ins until I list my own. They are not my collection, and
+          the numbers below are not real.
+        </p>
+      </div>
+    )
+  }
 
   <p class="lede">
     {
       `${number(stats.sets)} sets, ${number(stats.pieces)} bricks. ${number(stats.piecesBuilt)} of them are built, ${number(stats.piecesInProgress)} are on the table and ${number(stats.piecesUnbuilt)} are still in boxes.`
     }
   </p>
+
+  {
+    stats.missingCatalogue.length > 0 && (
+      <p class="muted">
+        {`Brick counts are incomplete: ${stats.missingCatalogue.length} set${stats.missingCatalogue.length === 1 ? ' is' : 's are'} not in the catalogue yet (${stats.missingCatalogue.join(', ')}).`}
+      </p>
+    )
+  }
 
   <details class="cupboard">
     <summary>
@@ -105,6 +125,28 @@ const statusLabel = { sealed: 'Sealed', opened: 'Opened, unbuilt', in_progress: 
       }
     </ul>
   </section>
+
+  {
+    wishlist.length > 0 && (
+      <section>
+        <h2>Wishlist</h2>
+        <ul class="sets plain-list">
+          {wishlist.map((item) => (
+            <li>
+              <span class="label">{item.set}{item.catalogue && ` · ${item.catalogue.theme} · ${item.catalogue.year}`}</span>
+              <strong>{item.catalogue?.name ?? 'Unknown set'}</strong>
+              <span class="muted">
+                {item.catalogue ? `${number(item.catalogue.pieces)} pieces` : 'piece count unknown'}
+                {item.notes && `. ${item.notes}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <p class="label" style="margin-top:3rem">Set details from Rebrickable · checked {generated.fetchedAt}</p>
 </Base>
 
 <style>

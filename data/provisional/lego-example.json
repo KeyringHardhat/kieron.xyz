@@ -1,17 +1,29 @@
 {
-  "_comment": "EXAMPLE DATA for the design review only. Not Kieron's collection. Replaced by data/collection.json and the Rebrickable catalogue in phase 4.",
+  "_comment": "EXAMPLE DATA shown only while data/collection.json is empty. Not Kieron's collection.",
   "owned": [
-    { "set": "10497", "status": "built", "built": "2025-02-01", "favourite": true },
-    { "set": "21327", "status": "built" },
-    { "set": "10311", "status": "in_progress" },
-    { "set": "31208", "status": "sealed", "purchased": "2024-03-10" },
-    { "set": "21060", "status": "opened", "purchased": "2025-08-22" }
-  ],
-  "catalogue": {
-    "10497": { "name": "Galaxy Explorer", "theme": "Icons", "year": 2022, "pieces": 1254 },
-    "21327": { "name": "Typewriter", "theme": "Ideas", "year": 2021, "pieces": 2079 },
-    "10311": { "name": "Orchid", "theme": "Icons", "year": 2022, "pieces": 608 },
-    "31208": { "name": "Hokusai: The Great Wave", "theme": "Art", "year": 2023, "pieces": 1810 },
-    "21060": { "name": "Himeji Castle", "theme": "Architecture", "year": 2023, "pieces": 2125 }
-  }
+    {
+      "set": "10497",
+      "status": "built",
+      "built": "2025-02-01",
+      "favourite": true
+    },
+    {
+      "set": "21327",
+      "status": "built"
+    },
+    {
+      "set": "10311",
+      "status": "in_progress"
+    },
+    {
+      "set": "31208",
+      "status": "sealed",
+      "purchased": "2024-03-10"
+    },
+    {
+      "set": "21060",
+      "status": "opened",
+      "purchased": "2025-08-22"
+    }
+  ]
 }

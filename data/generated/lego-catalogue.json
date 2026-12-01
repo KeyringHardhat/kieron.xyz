@@ -1,0 +1,41 @@
+{
+ "fetchedAt": "2026-12-01",
+ "source": "Rebrickable",
+ "sets": {
+  "10311": {
+   "name": "Orchid",
+   "theme": "Botanicals",
+   "year": 2022,
+   "pieces": 608,
+   "image": "https://cdn.rebrickable.com/media/sets/10311-1.jpg"
+  },
+  "10497": {
+   "name": "Galaxy Explorer",
+   "theme": "Icons",
+   "year": 2022,
+   "pieces": 1254,
+   "image": "https://cdn.rebrickable.com/media/sets/10497-1.jpg"
+  },
+  "21060": {
+   "name": "Himeji Castle",
+   "theme": "Architecture",
+   "year": 2023,
+   "pieces": 2125,
+   "image": "https://cdn.rebrickable.com/media/sets/21060-1.jpg"
+  },
+  "21327": {
+   "name": "Typewriter",
+   "theme": "LEGO Ideas and CUUSOO",
+   "year": 2021,
+   "pieces": 2080,
+   "image": "https://cdn.rebrickable.com/media/sets/21327-1.jpg"
+  },
+  "31208": {
+   "name": "Hokusai - The Great Wave",
+   "theme": "LEGO Art",
+   "year": 2023,
+   "pieces": 1810,
+   "image": "https://cdn.rebrickable.com/media/sets/31208-1.jpg"
+  }
+ }
+}

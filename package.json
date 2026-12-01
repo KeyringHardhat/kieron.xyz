@@ -16,7 +16,8 @@
     "xbox:login": "node --env-file=.env scripts/xbox/login.ts",
     "xbox:probe": "node --env-file=.env scripts/xbox/probe.ts",
     "xbox:sync": "node --env-file-if-exists=.env scripts/xbox/sync.ts",
-    "xbox:suggest": "node scripts/xbox/suggest-merges.ts"
+    "xbox:suggest": "node scripts/xbox/suggest-merges.ts",
+    "lego:catalogue": "node scripts/lego/catalogue.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

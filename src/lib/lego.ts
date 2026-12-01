@@ -17,7 +17,13 @@ export interface CatalogueSet {
   theme: string;
   year: number;
   pieces: number;
-  image?: string;
+  image?: string | null;
+}
+
+/** data/collection.json: what Kieron owns and what he wants. */
+export interface Collection {
+  owned: OwnedSet[];
+  wishlist: { set: string; notes?: string }[];
 }
 
 export type Catalogue = Record<string, CatalogueSet>;
