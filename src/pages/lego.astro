@@ -1,0 +1,207 @@
+---
+import Base from '../layouts/Base.astro';
+import example from '../../data/provisional/lego-example.json';
+import {
+  collectionStats,
+  formatWait,
+  inCupboard,
+  joinCollection,
+  monthsSince,
+  oldestWaiting,
+  type Catalogue,
+  type OwnedSet,
+} from '../lib/lego';
+
+const entries = joinCollection(example.owned as OwnedSet[], example.catalogue as Catalogue);
+const stats = collectionStats(entries);
+const cupboard = entries.filter((entry) => inCupboard(entry.status));
+const inProgress = entries.filter((entry) => entry.status === 'in_progress');
+const built = entries.filter((entry) => entry.status === 'built');
+const oldest = oldestWaiting(entries);
+const number = (value: number | null) => (value === null ? 'unknown' : value.toLocaleString('en-GB'));
+const statusLabel = { sealed: 'Sealed', opened: 'Opened, unbuilt', in_progress: 'In progress', built: 'Built' };
+---
+
+<Base title="LEGO" description="Kieron's LEGO collection and the cupboard of shame.">
+  <h1>LEGO</h1>
+
+  <div class="notice">
+    <p>
+      <strong>Example data.</strong> These sets are stand-ins so the page design can be reviewed. They are not my
+      collection, and the numbers below are not real.
+    </p>
+  </div>
+
+  <p class="lede">
+    {
+      `${number(stats.sets)} sets, ${number(stats.pieces)} bricks. ${number(stats.piecesBuilt)} of them are built, ${number(stats.piecesInProgress)} are on the table and ${number(stats.piecesUnbuilt)} are still in boxes.`
+    }
+  </p>
+
+  <details class="cupboard">
+    <summary>
+      <span class="door" aria-hidden="true"></span>
+      <span>
+        <strong>The cupboard of shame</strong>
+        <span class="muted">{cupboard.length} sets waiting. Open it.</span>
+      </span>
+    </summary>
+    <div class="cupboard-inside">
+      {
+        oldest?.purchased && (
+          <p>
+            Waiting longest: {oldest.catalogue?.name ?? oldest.set}, for {formatWait(monthsSince(oldest.purchased))}.
+          </p>
+        )
+      }
+      <ul class="sets plain-list">
+        {
+          cupboard.map((entry) => (
+            <li>
+              <span class="label">{entry.set} · {statusLabel[entry.status]}</span>
+              <strong>{entry.catalogue?.name ?? 'Unknown set'}</strong>
+              <span class="muted">
+                {entry.catalogue ? `${number(entry.catalogue.pieces)} pieces` : 'piece count unknown'}
+                {entry.purchased && `, waiting ${formatWait(monthsSince(entry.purchased))}`}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </details>
+
+  {
+    inProgress.length > 0 && (
+      <section>
+        <h2>On the table</h2>
+        <ul class="sets plain-list">
+          {inProgress.map((entry) => (
+            <li>
+              <span class="label">{entry.set} · {entry.catalogue?.theme}</span>
+              <strong>{entry.catalogue?.name}</strong>
+              <span class="muted">{number(entry.catalogue?.pieces ?? null)} pieces</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section>
+    <h2>Built</h2>
+    <ul class="sets plain-list">
+      {
+        built.map((entry) => (
+          <li>
+            <span class="label">
+              {entry.set} · {entry.catalogue?.theme} · {entry.catalogue?.year}
+              {entry.favourite && ' · favourite'}
+            </span>
+            <strong>{entry.catalogue?.name}</strong>
+            <span class="muted">{number(entry.catalogue?.pieces ?? null)} pieces</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .sets li {
+    display: grid;
+    gap: 0.1rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .sets strong {
+    font-family: var(--display);
+    font-weight: var(--display-weight);
+    font-size: 1.1rem;
+  }
+
+  .cupboard {
+    margin-block: 2rem;
+    border: 2px solid var(--ink);
+  }
+
+  .cupboard summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .cupboard summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cupboard summary > span:last-child {
+    display: grid;
+  }
+
+  /* A little cupboard: two doors that swing open. */
+  .door {
+    flex: none;
+    position: relative;
+    width: 2.6rem;
+    height: 3rem;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    perspective: 12rem;
+  }
+
+  .door::before,
+  .door::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: var(--accent);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .door::before {
+    left: 0;
+    transform-origin: left;
+  }
+
+  .door::after {
+    right: 0;
+    transform-origin: right;
+  }
+
+  .cupboard[open] .door::before {
+    transform: rotateY(-70deg);
+  }
+
+  .cupboard[open] .door::after {
+    transform: rotateY(70deg);
+  }
+
+  .cupboard-inside {
+    padding: 0 1rem 0.4rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .door::before,
+    .door::after {
+      transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
+
+    .cupboard[open] .cupboard-inside {
+      animation: reveal 0.35s ease-out both;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-0.4rem);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/silkscreen';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { places } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} · Kieron Harding`;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Browser chrome, and the strip beside Safari's side controls on a folded iPhone Duo, take the page colour. -->
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      // Apply a saved light/dark choice before first paint.
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          const colour = saved === 'dark' ? '#171614' : '#f4f1ea';
+          document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => (meta.content = colour));
+        }
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="veil" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="wordmark" href="/">kieron</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          {
+            places.map((place) => (
+              <li>
+                <a href={place.href} aria-current={Astro.url.pathname.startsWith(place.href) ? 'page' : undefined}>
+                  {place.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" hidden>Dark</button>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <p>Kieron Harding. Built by hand, hosted on GitHub Pages.</p>
+    </footer>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const button = document.querySelector('.theme-toggle');
+        const system = window.matchMedia('(prefers-color-scheme: dark)');
+        const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+        const sync = () => {
+          button.textContent = isDark() ? 'Light' : 'Dark';
+          button.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+        };
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          const next = isDark() ? 'light' : 'dark';
+          root.dataset.theme = next;
+          const colour = next === 'dark' ? '#171614' : '#f4f1ea';
+          document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => (meta.content = colour));
+          try {
+            localStorage.setItem('theme', next);
+          } catch {}
+          sync();
+        });
+        system.addEventListener('change', sync);
+        sync();
+      })();
+    </script>
+  </body>
+</html>

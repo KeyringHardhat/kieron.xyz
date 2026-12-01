@@ -1,0 +1,434 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 106.25%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+/*
+ * The page asks to draw edge to edge (viewport-fit=cover), so every edge is inset by the
+ * device's safe area: notches, rounded corners, home indicator and any system controls.
+ */
+.wrap {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.1;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
+}
+
+h2 {
+  font-size: 1.45rem;
+  margin-top: 3rem;
+  margin-bottom: 0.9rem;
+}
+
+h3 {
+  font-size: 1.08rem;
+  letter-spacing: 0;
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip:focus {
+  left: var(--gutter);
+  top: 0.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.4rem 0.7rem;
+  z-index: 10;
+}
+
+/* Small pixel-type label used sparingly: dates, statuses, section marks. */
+.label {
+  font-family: var(--pixel);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.lede {
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.6rem 1.05rem;
+  /* stepped corners rather than a rounded pill */
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+}
+
+.button:hover {
+  color: var(--accent-ink);
+  filter: brightness(1.1);
+}
+
+.plain-list {
+  list-style: none;
+  padding: 0;
+}
+
+/*
+ * Background: the pixel icons, tiled, scrolling with the page. Clear in the margins either
+ * side of the text, and veiled to a faint texture behind the content column.
+ */
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: var(--pattern-opacity);
+  pointer-events: none;
+  mask-repeat: repeat;
+  mask-position: center top;
+  -webkit-mask-repeat: repeat;
+  -webkit-mask-position: center top;
+}
+
+body::before {
+  background: var(--ink);
+  mask-image: url('/pattern-ink.svg');
+  -webkit-mask-image: url('/pattern-ink.svg');
+}
+
+body::after {
+  background: var(--accent);
+  mask-image: url('/pattern-accent.svg');
+  -webkit-mask-image: url('/pattern-accent.svg');
+}
+
+.veil {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: min(100%, calc(var(--measure) + 2 * var(--gutter) + 6rem));
+  transform: translateX(-50%);
+  z-index: -1;
+  background: var(--bg);
+  opacity: 0.88;
+  pointer-events: none;
+  /* Fade out at the sides so icons are not sliced by a hard edge. */
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+
+@media (max-width: 48rem) {
+  .veil {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+/* Header */
+/*
+ * The navigation floats over the page as a pane of glass: it blurs and saturates whatever
+ * scrolls beneath it, and reaches into the margins so the background icons pass under its ends.
+ */
+.site-header {
+  position: sticky;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.1rem 1.2rem;
+  width: calc(100% - 2 * max(0.75rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+  max-width: calc(var(--measure) + 2 * var(--gutter) + 9rem);
+  margin: max(0.75rem, env(safe-area-inset-top, 0px)) auto 0;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 1.5rem;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(12px) saturate(1.9) brightness(1.04);
+  backdrop-filter: blur(12px) saturate(1.9) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    inset 0 -6px 12px -8px var(--glass-shine),
+    0 10px 28px -14px var(--glass-shadow);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: var(--bg);
+  }
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: 1.25rem;
+  text-decoration: none;
+  letter-spacing: var(--display-tracking);
+}
+
+.site-nav {
+  margin-inline-end: auto;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  text-decoration: none;
+}
+
+/* Phones: name and toggle on one row, links on one row beneath. */
+@media (max-width: 40rem) {
+  .site-header {
+    padding: 0.4rem 1rem 0.3rem;
+    border-radius: 1.2rem;
+  }
+
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .site-nav ul {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+    font-size: 0.94rem;
+  }
+}
+
+.site-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.18em;
+}
+
+main {
+  padding-block: 3.2rem 4rem;
+}
+
+.theme-toggle {
+  font-family: var(--pixel);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--rule);
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.4rem max(2.5rem, env(safe-area-inset-bottom, 0px));
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Home */
+.places {
+  list-style: none;
+  padding: 0;
+  margin-top: 2.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.places li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.places a {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  padding-block: 0.95rem;
+  text-decoration: none;
+}
+
+.places svg {
+  grid-row: span 2;
+}
+
+.places strong {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.places span {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.places a:hover strong {
+  color: var(--accent);
+}
+
+/* Notice shown wherever content is provisional or not built yet. */
+.notice {
+  border: 2px dashed var(--ink);
+  padding: 0.8rem 1rem;
+  margin-block: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.notice > :last-child {
+  margin-bottom: 0;
+}
+
+/* Short landscape screens (a folded phone on its side): the bar scrolls away instead of sticking. */
+@media (max-height: 28rem) {
+  .site-header {
+    position: static;
+  }
+}
+
+/*
+ * Foldables held half open like a book, where the browser reports two side-by-side segments
+ * (Viewport Segments API): keep the reading column on the right-hand screen so no line of
+ * text crosses the hinge, and leave the left screen to the icons.
+ */
+@media (horizontal-viewport-segments: 2) {
+  .wrap,
+  .site-header {
+    margin-left: calc(env(viewport-segment-left 1 0, 50vw) + var(--gutter));
+    margin-right: var(--gutter);
+    width: auto;
+    max-width: calc(env(viewport-segment-width 1 0, 50vw) - 2 * var(--gutter));
+  }
+
+  .veil {
+    inset: 0 0 0 env(viewport-segment-left 1 0, 50vw);
+    width: auto;
+    transform: none;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media print {
+  :root:root:root {
+    color-scheme: light;
+    --bg: #fff;
+    --ink: #000;
+    --muted: #444;
+    --rule: #bbb;
+    --accent: #000;
+    --accent-ink: #fff;
+  }
+
+  html {
+    font-size: 10pt;
+  }
+
+  body::before,
+  body::after,
+  .veil,
+  .theme-toggle,
+  .site-nav,
+  .site-footer,
+  .skip,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding-block: 0;
+  }
+
+  .site-header {
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

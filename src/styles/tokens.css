@@ -1,0 +1,55 @@
+/* Paper and vermilion, with a dark counterpart. */
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --ink: #1a1a1a;
+  --muted: #5f5b53;
+  --rule: #d9d3c5;
+  --accent: #d63c22;
+  --accent-ink: #ffffff;
+  --pattern-opacity: 0.2;
+  --glass-tint: rgb(244 241 234 / 0.42);
+  --glass-edge: rgb(26 26 26 / 0.1);
+  --glass-shine: rgb(255 255 255 / 0.7);
+  --glass-shadow: rgb(40 30 10 / 0.22);
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --pixel: 'Silkscreen', ui-monospace, monospace;
+  --measure: 40rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+
+/* Dark: follows the device unless the visitor has chosen with the header toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #171614;
+    --ink: #efeae0;
+    --muted: #a8a296;
+    --rule: #37342f;
+    --accent: #ff6b4a;
+    --accent-ink: #171614;
+    --pattern-opacity: 0.22;
+    --glass-tint: rgb(40 38 34 / 0.45);
+    --glass-edge: rgb(255 255 255 / 0.12);
+    --glass-shine: rgb(255 255 255 / 0.16);
+    --glass-shadow: rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #171614;
+  --ink: #efeae0;
+  --muted: #a8a296;
+  --rule: #37342f;
+  --accent: #ff6b4a;
+  --accent-ink: #171614;
+  --pattern-opacity: 0.22;
+  --glass-tint: rgb(40 38 34 / 0.45);
+  --glass-edge: rgb(255 255 255 / 0.12);
+  --glass-shine: rgb(255 255 255 / 0.16);
+  --glass-shadow: rgb(0 0 0 / 0.6);
+}

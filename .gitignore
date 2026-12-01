@@ -1,2 +1,9 @@
+dist/
+.astro/
+node_modules/
+npm-debug.log*
+.env
+.env.production
+.DS_Store
 __pycache__/
 *.py[cod]

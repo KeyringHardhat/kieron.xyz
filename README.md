@@ -1,31 +1,32 @@
-# Kieron Harding CV
+# kieron.xyz
 
-The website and download are generated from one source: [`_data/cv.json`](_data/cv.json). The terminal-style website uses plain HTML and CSS with a small optional script for animation controls. It has no external fonts or frontend dependencies and deploys directly to GitHub Pages without Jekyll. All CV content and ordinary navigation work without JavaScript.
+Kieron Harding's personal site: CV, kit, arcade, LEGO, passport and notes. Static site built with [Astro](https://astro.build) and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
 
-The terminal commands are decorative; there is no interactive command prompt. The effects control pauses animation, the intro can be replayed, and reduced-motion preferences disable animation automatically.
-
-## Local preview
-
-Generate the HTML and serve the repository:
+## Run it
 
 ```sh
-python3 scripts/build_site.py
-python3 -m http.server 8000 --bind 127.0.0.1
+npm install
+npm run dev
 ```
 
-Open `http://127.0.0.1:8000/` and refresh after edits. Edit `assets/css/style.css` for styling and `scripts/build_site.py` for markup; `index.html` is generated output. Keep `.nojekyll` and `CNAME` when publishing the repository root to GitHub Pages.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local server at `http://localhost:4321/` |
+| `npm run check` | Type-check Astro and TypeScript |
+| `npm test` | Unit tests (Vitest) |
+| `npm run build` | Build the site into `dist/` |
+| `npm run pdf` | Rebuild the CV PDF (needs `pip install -r requirements.txt`) |
 
-## Updating the CV
+## Where things live
 
-Edit the JSON data, then generate the website and PDF locally:
+- `data/cv.json` is the single source for the CV page and the PDF. Edit it and push; the deploy rebuilds both.
+- `scripts/build_pdf.py` writes `public/assets/Kieron-Harding-CV.pdf` and fails if the CV no longer fits one A4 page. The committed PDF is only for local preview; the deploy always regenerates it.
+- The contact email is not in the repo. Copy `.env.example` to `.env` and set `CONTACT_EMAIL` locally; the deploy reads the `CONTACT_EMAIL` Actions secret. The site only reveals it after a click, and the PDF prints it.
+- `src/site.ts` lists every section in navigation order.
+- `src/styles/tokens.css` holds the colours and typefaces.
+- `src/components/PixelIcon.astro` holds the hand-drawn pixel sprites.
+- `data/provisional/` is example data for design review and is never presented as real.
 
-The website builder uses only the Python standard library. The PDF builder also needs `reportlab` and `pypdf` installed.
+## Status
 
-```sh
-python3 scripts/build_pdf.py
-python3 scripts/build_site.py
-```
-
-The generated PDF is intentionally constrained to one A4 page; the build fails if a content update would overflow it. The GitHub Actions workflow regenerates and commits the matching page and PDF whenever the CV data is pushed to `gh-pages`.
-
-Generate the PDF before the website: both download links include a version derived from the PDF contents, so updated downloads use a fresh browser/CDN cache entry. The PDF filename stays the same.
+The CV and home page are complete. `/lego` shows example data while the design is reviewed. Kit, arcade, passport and notes are placeholders.

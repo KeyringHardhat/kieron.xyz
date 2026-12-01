@@ -10,7 +10,7 @@
     {"metric": "90%", "label": "shorter vulnerability windows"},
     {"metric": "30%", "label": "cloud-spend reduction"}
   ],
-  "contact": {"email": "me@kieron.xyz", "linkedin": "https://www.linkedin.com/in/kieron-harding-32bb23109/"},
+  "contact": {"linkedin": "https://www.linkedin.com/in/kieron-harding-32bb23109/"},
   "roles": [
     {"title": "Lead Platform Engineer", "company": "Team Matrix", "period": "Jul 2026 - Present", "achievements": [{"label": "Platform leadership", "detail": "Primary infrastructure contact across business-critical services, setting technical direction and providing operational support."}, {"label": "Cost optimisation", "detail": "Leading cloud and platform cost-reduction work while protecting performance, resilience and scalability."}, {"label": "Simpler foundations", "detail": "Partnering with development teams to bring services in-house and improve long-term maintainability."}, {"label": "Security assurance", "detail": "Supporting audits, penetration tests and remediation activity from an infrastructure perspective."}]},
     {"title": "Senior Cloud Engineer", "company": "VFX Financial PLC", "period": "Jun 2025 - Jul 2026", "achievements": [{"label": "Modernised delivery", "detail": "Improved CI/CD reliability, consistency and delivery speed across platform services."}, {"label": "Migrated infrastructure as code", "detail": "Moved automation from PowerShell to Terraform for repeatable, scalable provisioning."}, {"label": "Reduced cloud costs", "detail": "Identified and delivered savings without compromising performance, resilience or security."}]},

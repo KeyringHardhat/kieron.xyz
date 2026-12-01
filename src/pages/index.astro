@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PixelIcon from '../components/PixelIcon.astro';
+import cv from '../../data/cv.json';
+import { places } from '../site';
+---
+
+<Base title="Kieron Harding" description={`${cv.title}. ${cv.summary}`}>
+  <h1>Hello, I'm Kieron.</h1>
+  <p class="lede" style="margin-top:1.2rem">
+    {cv.title} at {cv.roles[0].company}. I work with cloud infrastructure, build things, play games and collect LEGO.
+  </p>
+  <p style="margin-top:1.6rem">
+    <a class="button" href="/cv/">View CV</a>
+  </p>
+
+  <ul class="places">
+    {
+      places.map((place) => (
+        <li>
+          <a href={place.href}>
+            <PixelIcon name={place.icon} unit={2} />
+            <strong>{place.name}</strong>
+            <span>{place.blurb}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

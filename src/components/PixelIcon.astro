@@ -1,0 +1,28 @@
+---
+import { sprites, type SpriteName } from '../lib/sprites';
+
+
+interface Props {
+  name: SpriteName;
+  /** Size of one pixel in CSS px. Keep it a whole number, and the same everywhere, so every icon shares one pixel scale. */
+  unit?: number;
+}
+
+const { name, unit = 2 } = Astro.props;
+const rows = sprites[name];
+const cols = Math.max(...rows.map((row) => row.length));
+const cells = rows.flatMap((row, y) =>
+  [...row].flatMap((cell, x) => (cell === '.' ? [] : [{ x, y, accent: cell === 'o' }])),
+);
+---
+
+<svg
+  width={cols * unit}
+  height={rows.length * unit}
+  viewBox={`0 0 ${cols} ${rows.length}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  {cells.map((c) => <rect x={c.x} y={c.y} width="1" height="1" fill={c.accent ? 'var(--accent)' : 'currentColor'} />)}
+</svg>

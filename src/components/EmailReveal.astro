@@ -1,0 +1,48 @@
+---
+// The address never appears in the page source. It is stored reversed and base64-encoded,
+// and only decoded in the browser after a person presses the button.
+interface Props {
+  email: string;
+}
+
+const encoded = Buffer.from([...Astro.props.email].reverse().join('')).toString('base64');
+---
+
+<span class="email-reveal" data-e={encoded}>
+  <button type="button" hidden>Show email</button>
+  <noscript>Email on request via LinkedIn</noscript>
+</span>
+
+<style>
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  button:hover {
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  for (const wrap of document.querySelectorAll<HTMLElement>('.email-reveal')) {
+    const button = wrap.querySelector('button');
+    if (!button) continue;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const address = [...atob(wrap.dataset.e ?? '')].reverse().join('');
+      const link = document.createElement('a');
+      link.href = `mailto:${address}`;
+      link.textContent = address;
+      wrap.replaceChildren(link);
+      link.focus();
+    });
+  }
+</script>
