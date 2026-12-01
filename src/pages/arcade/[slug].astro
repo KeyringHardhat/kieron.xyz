@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cover, formatHours } from '../../lib/arcade';
+import { games } from '../../lib/arcade-data';
+
+export function getStaticPaths() {
+  return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+const { game } = Astro.props;
+const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const first = game.editions[0];
+const year = first.releaseDate ? new Date(first.releaseDate).getFullYear() : null;
+const makers = [...new Set([first.developer, first.publisher].filter(Boolean))].join(' · ');
+---
+
+<Base title={game.name} description={`${game.name} in Kieron's games library.`}>
+  <p class="label"><a href="/arcade/">Arcade</a></p>
+  <header class="game-head">
+    {game.image && <img src={cover(game.image, 320)} alt="" width="160" height="160" />}
+    <div>
+      <h1>{game.name}</h1>
+      {makers && <p class="muted">{makers}{year && year > 1990 && ` · ${year}`}</p>}
+      {first.genres.length > 0 && <p class="label">{first.genres.join(' · ')}</p>}
+      {game.rating !== null && <p>My rating: <strong>{game.rating}/5</strong></p>}
+    </div>
+  </header>
+
+  <dl class="facts">
+    <dt>Last played</dt>
+    <dd>{game.lastPlayed ? date(game.lastPlayed) : 'Unknown'}</dd>
+    <dt>Time played</dt>
+    <dd>
+      {
+        game.playtime.known === 0
+          ? 'Unknown'
+          : `${game.playtime.complete ? '' : 'At least '}${formatHours(game.playtime.minutes)}${
+              game.playtime.complete ? '' : ` (${game.editions.length - game.playtime.known} of ${game.editions.length} editions don't report it)`
+            }`
+      }
+    </dd>
+    {
+      game.gamerscore && (
+        <>
+          <dt>Gamerscore</dt>
+          <dd>{`${game.gamerscore.earned.toLocaleString('en-GB')} of ${game.gamerscore.total.toLocaleString('en-GB')}${game.editions.length > 1 ? ' across editions' : ''}`}</dd>
+        </>
+      )
+    }
+  </dl>
+
+  {
+    game.editions.length > 1 && (
+      <section>
+        <h2>Editions</h2>
+        <ul class="editions plain-list">
+          {game.editions.map((edition) => (
+            <li>
+              <strong>{edition.name}</strong>
+              <span class="muted">{edition.platforms.join(', ') || 'Platform unknown'}</span>
+              <span class="label">
+                {edition.minutesPlayed === null ? 'time unknown' : formatHours(edition.minutesPlayed)}
+                {edition.gamerscore && ` · ${edition.gamerscore.earned}/${edition.gamerscore.total} G`}
+                {edition.lastPlayed && ` · ${date(edition.lastPlayed)}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {game.editions.length === 1 && <p class="muted">{first.platforms.join(', ')}</p>}
+</Base>
+
+<style>
+  .game-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    margin-top: 0.8rem;
+  }
+
+  .game-head img {
+    width: clamp(6rem, 28vw, 10rem);
+    height: auto;
+    background: var(--rule);
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: minmax(7rem, max-content) 1fr;
+    gap: 0.45rem 1.4rem;
+    margin-top: 2rem;
+  }
+
+  .facts dt {
+    font-weight: 600;
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .editions li {
+    display: grid;
+    gap: 0.1rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (max-width: 26rem) {
+    .game-head {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

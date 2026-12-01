@@ -1,0 +1,86 @@
+name: Sync Xbox library
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: xbox-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      # Application (client) ID of the "kieron.xyz Xbox sync" app registration. Not a secret.
+      XBOX_CLIENT_ID: 4710df7c-e775-4341-acfc-186064448627
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Fetch the library
+        id: sync
+        continue-on-error: true
+        env:
+          XBOX_REFRESH_TOKEN: ${{ secrets.XBOX_REFRESH_TOKEN }}
+          XBOX_TOKEN_OUT: ${{ runner.temp }}/xbox-token
+        run: npm run -s xbox:sync
+
+      # Microsoft replaces the sign-in token on every use. Store the new one straight away, even
+      # if the fetch failed afterwards, so the next run can still sign in. It is never printed.
+      - name: Store the renewed sign-in token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_WRITE_TOKEN }}
+        run: |
+          token_file="$RUNNER_TEMP/xbox-token"
+          if [ -s "$token_file" ]; then
+            gh secret set XBOX_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$token_file"
+            rm -f "$token_file"
+            echo "Sign-in token renewed."
+          else
+            echo "No renewed token was produced."
+          fi
+
+      # A failed fetch leaves the last good snapshot in place and marks it as out of date on the site.
+      - name: Record whether the sync worked
+        if: always()
+        env:
+          OUTCOME: ${{ steps.sync.outcome }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "data/generated/sync-status.json";
+            const status = JSON.parse(fs.readFileSync(file, "utf8"));
+            if (process.env.OUTCOME === "success") status.xbox = { ok: true, since: null };
+            else if (status.xbox.ok) status.xbox = { ok: false, since: new Date().toISOString().slice(0, 10) };
+            fs.writeFileSync(file, JSON.stringify(status, null, 1) + "\n");
+          '
+
+      - name: Commit changes and deploy
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/generated public/covers
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'data: update Xbox library'
+            git push
+            # A push made with the workflow token does not start other workflows, so ask for the deploy.
+            gh workflow run deploy.yml --ref main
+          fi
+
+      - name: Fail the run if the fetch failed
+        if: steps.sync.outcome != 'success'
+        run: exit 1

@@ -25,8 +25,10 @@ npm run dev
 - `src/site.ts` lists every section in navigation order.
 - `src/styles/tokens.css` holds the colours and typefaces.
 - `src/components/PixelIcon.astro` holds the hand-drawn pixel sprites.
+- The arcade is built from `data/generated/xbox.json`, written by `npm run xbox:sync` (and daily by `.github/workflows/sync-xbox.yml`). It signs in to Xbox Live through the "kieron.xyz Xbox sync" app registration; run `npm run xbox:login` once to sign in locally.
+- `data/games-canonical.json` groups editions of the same game. Nothing merges unless it is listed there; `npm run xbox:suggest` lists candidates. `data/games-overrides.json` hides titles and holds ratings and the hall of fame. `data/nintendo.json` is for Switch games entered by hand.
 - `data/provisional/` is example data for design review and is never presented as real.
 
 ## Status
 
-The CV and home page are complete. `/lego` shows example data while the design is reviewed. Kit, arcade, passport and notes are placeholders.
+The CV, home page and arcade are live. `/lego` shows example data. Kit, passport and notes are placeholders.

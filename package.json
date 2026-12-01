@@ -12,7 +12,11 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run --passWithNoTests",
-    "pdf": "python3 scripts/build_pdf.py"
+    "pdf": "python3 scripts/build_pdf.py",
+    "xbox:login": "node --env-file=.env scripts/xbox/login.ts",
+    "xbox:probe": "node --env-file=.env scripts/xbox/probe.ts",
+    "xbox:sync": "node --env-file-if-exists=.env scripts/xbox/sync.ts",
+    "xbox:suggest": "node scripts/xbox/suggest-merges.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -23,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
