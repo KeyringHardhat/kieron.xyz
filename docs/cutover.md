@@ -57,7 +57,7 @@ Other zone settings: SSL/TLS mode **Full** (automatic mode on); Always Use HTTPS
 
 1. Pages: set the source back to branch `gh-pages` `/` and the custom domain to `cv.kieron.xyz`.
 2. Cloudflare: restore the records in the table above and remove the `cv.kieron.xyz` redirect rule.
-3. The old site is intact on the `gh-pages` branch.
+3. The `gh-pages` branch was deleted on 1 December 2026 after the cutover. The old site's last commit is `82b5310`, which is still in `main`'s history, so `git branch gh-pages 82b5310` recreates it.
 
 ## After the cutover (1 December 2026)
 
@@ -65,8 +65,8 @@ GitHub:
 
 - Repository renamed to `KeyringHardhat/kieron.xyz`; default branch `main`; Website field `https://kieron.xyz/`.
 - Pages build type `workflow` (deployed by `.github/workflows/deploy.yml`), custom domain `kieron.xyz`.
-- `github-pages` environment allows deployments from `main` as well as `gh-pages`.
-- `gh-pages` branch left in place, untouched.
+- `github-pages` environment allows deployments from `main` only.
+- `gh-pages` branch deleted once the new site was confirmed live.
 
 Cloudflare:
 
