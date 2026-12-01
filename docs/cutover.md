@@ -82,4 +82,9 @@ Redirect rules added (both 301, in this order):
 
 The `cv.kieron.xyz` CNAME stays (proxied) so the rules have something to fire on.
 
-Not yet done: redirecting plain HTTP to HTTPS on `kieron.xyz`, and a `www.kieron.xyz` record with a redirect to the root.
+3. "www to root": `http*://www.kieron.xyz/*` → `https://kieron.xyz/${2}`, query string preserved.
+4. "kieron.xyz HTTP to HTTPS": `http://kieron.xyz/*` → `https://kieron.xyz/${1}`, query string preserved.
+
+New record: `www.kieron.xyz` A `185.199.108.153`, proxied, so rule 3 has something to fire on.
+
+The zone-wide Always Use HTTPS setting was left off so other hostnames are unaffected.
