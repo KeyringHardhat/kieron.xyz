@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-07T15:23:43.634Z",
+ "syncedAt": "2026-12-08T15:30:37.882Z",
  "gamertag": "KeyringHardhat",
  "titles": [
   {
@@ -622,6 +622,7 @@
    "name": "Mercenaries",
    "devices": [
     "Xbox360",
+    "PC",
     "XboxOne",
     "XboxSeries"
    ],
