@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-08T15:30:37.882Z",
+ "syncedAt": "2026-12-09T17:56:11.343Z",
  "gamertag": "KeyringHardhat",
  "titles": [
   {
@@ -4154,7 +4154,7 @@
    },
    "gamerscore": {
     "earned": 320,
-    "total": 2980
+    "total": 2990
    },
    "minutesPlayed": 1094,
    "developer": "Mojang AB",
@@ -4879,7 +4879,7 @@
    },
    "gamerscore": {
     "earned": 375,
-    "total": 2980
+    "total": 2990
    },
    "minutesPlayed": 2236,
    "developer": "Mojang AB",
@@ -5143,7 +5143,7 @@
    },
    "gamerscore": {
     "earned": 1315,
-    "total": 2980
+    "total": 2990
    },
    "minutesPlayed": 22215,
    "developer": "Mojang/Microsoft Studios",
@@ -6873,7 +6873,7 @@
     "earned": 100,
     "total": 1000
    },
-   "minutesPlayed": 90,
+   "minutesPlayed": null,
    "developer": "Gamious",
    "publisher": "Whitethorn Games",
    "genres": [
@@ -6949,7 +6949,7 @@
    },
    "gamerscore": {
     "earned": 545,
-    "total": 2980
+    "total": 2990
    },
    "minutesPlayed": 2079,
    "developer": "Mojang AB",
@@ -10009,7 +10009,7 @@
    },
    "gamerscore": {
     "earned": 1215,
-    "total": 2980
+    "total": 2990
    },
    "minutesPlayed": 14353,
    "developer": "Mojang/Microsoft Studios",
@@ -10209,7 +10209,7 @@
     "XboxOne",
     "XboxSeries"
    ],
-   "image": "https://store-images.s-microsoft.com/image/apps.14212.14548245473193065.3d2dbc10-d879-4882-a2bb-cf42a6790f66.c02de6f5-6f97-4ff8-b637-9918d64150ab",
+   "image": "https://store-images.s-microsoft.com/image/apps.60860.64800374430761253.3b08ed79-06c3-413d-b3c8-dff76dd6b7a1.02ca7307-0c8c-4524-955f-84a4ba7448a8",
    "lastPlayed": "2026-05-21",
    "achievements": {
     "earned": 15,
