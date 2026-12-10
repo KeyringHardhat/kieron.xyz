@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-09T17:56:11.343Z",
+ "syncedAt": "2026-12-10T19:43:23.696Z",
  "gamertag": "KeyringHardhat",
  "titles": [
   {
@@ -6873,7 +6873,7 @@
     "earned": 100,
     "total": 1000
    },
-   "minutesPlayed": null,
+   "minutesPlayed": 90,
    "developer": "Gamious",
    "publisher": "Whitethorn Games",
    "genres": [
@@ -8372,12 +8372,13 @@
   },
   {
    "titleId": "367004125",
-   "name": "BioShock Remastered",
+   "name": "BioShock: Legacy Edition",
    "devices": [
+    "PC",
     "XboxOne",
     "XboxSeries"
    ],
-   "image": "https://store-images.s-microsoft.com/image/apps.23736.67843716406394594.0a78af59-8cd1-4a9f-a1fe-8a05327d3e7f.d4738da6-904e-46b4-a2de-daaa82900c3a",
+   "image": "https://store-images.s-microsoft.com/image/apps.56733.67843716406394594.40c7cbec-b1dd-49d3-b179-44128c970fe2.07910a58-54fb-42c4-996f-d096d4cadb48",
    "lastPlayed": "2018-12-22",
    "achievements": {
     "earned": 5,
@@ -8385,10 +8386,10 @@
    },
    "gamerscore": {
     "earned": 45,
-    "total": 1200
+    "total": 1290
    },
    "minutesPlayed": null,
-   "developer": "2K Boston, 2K Australia, Blind Squirrel",
+   "developer": "Blind Squirrel Games",
    "publisher": "2K",
    "genres": [
     "Shooter"
@@ -10234,7 +10235,7 @@
     "XboxOne",
     "XboxSeries"
    ],
-   "image": "https://store-images.s-microsoft.com/image/apps.10222.64374245401097180.75621489-747b-4d8a-8275-ac829bd6bd19.82a9a95c-ea2d-44d6-bf1e-53b5a09372fe",
+   "image": "https://store-images.s-microsoft.com/image/apps.50498.64374245401097180.bd0b2aa7-c26d-4ef1-9b67-a75a7445f21f.84a36b00-341c-429e-87df-2936533e7895",
    "lastPlayed": "2018-11-18",
    "achievements": {
     "earned": 1,
