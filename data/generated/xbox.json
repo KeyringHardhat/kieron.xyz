@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-21T11:51:08.748Z",
+ "syncedAt": "2026-12-22T11:38:19.746Z",
  "gamertag": "KeyringHardhat",
  "titles": [
   {
@@ -134,7 +134,7 @@
    "lastPlayed": "2019-06-14",
    "achievements": {
     "earned": 0,
-    "total": 311
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -341,7 +341,7 @@
    "lastPlayed": "2018-03-11",
    "achievements": {
     "earned": 0,
-    "total": 143
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -753,7 +753,7 @@
    "lastPlayed": "2015-05-01",
    "achievements": {
     "earned": 0,
-    "total": 325
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -825,7 +825,7 @@
     "XboxOne",
     "XboxSeries"
    ],
-   "image": "https://store-images.s-microsoft.com/image/apps.2810.64576497656315800.af343067-0820-400d-aa48-cc23e6c86a4b.ecf65199-1e6b-430e-8bad-b4284941eb3e",
+   "image": "https://store-images.s-microsoft.com/image/apps.20670.65046114975499761.2dfd9263-f497-4a71-aa75-329a0f16a11a.9c68e523-0028-455a-9969-3c90fec4159d",
    "lastPlayed": "2018-03-11",
    "achievements": {
     "earned": 1,
@@ -1834,7 +1834,7 @@
    "lastPlayed": "2020-02-16",
    "achievements": {
     "earned": 0,
-    "total": 54
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -3320,7 +3320,7 @@
    "lastPlayed": "2019-06-23",
    "achievements": {
     "earned": 0,
-    "total": 31
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -3528,7 +3528,7 @@
    "lastPlayed": "2015-07-31",
    "achievements": {
     "earned": 0,
-    "total": 225
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -3558,7 +3558,7 @@
    "lastPlayed": "2023-09-01",
    "achievements": {
     "earned": 0,
-    "total": 37
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -3773,10 +3773,9 @@
    "titleId": "1695979902",
    "name": "The Elder Scrolls IV: Oblivion Remastered",
    "devices": [
-    "PC",
-    "XboxSeries"
+    "Win32"
    ],
-   "image": "https://store-images.s-microsoft.com/image/apps.59365.13768907753672648.dcd706bb-ce91-4b3f-9525-10b1d4af8423.991ee19d-3b4e-40f9-a06e-1af5ffa31cca",
+   "image": "",
    "lastPlayed": "2025-05-24",
    "achievements": {
     "earned": 2,
@@ -3787,12 +3786,10 @@
     "total": 1000
    },
    "minutesPlayed": 112,
-   "developer": "Bethesda Game Studios, Virtuos",
-   "publisher": "Bethesda Softworks",
-   "genres": [
-    "Role playing"
-   ],
-   "releaseDate": "2025-04-22T15:00:00Z"
+   "developer": null,
+   "publisher": null,
+   "genres": [],
+   "releaseDate": null
   },
   {
    "titleId": "1701108859",
@@ -4203,7 +4200,7 @@
    "lastPlayed": "2021-07-04",
    "achievements": {
     "earned": 0,
-    "total": 57
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -4246,7 +4243,7 @@
    "lastPlayed": "2022-08-18",
    "achievements": {
     "earned": 0,
-    "total": 48
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -4489,7 +4486,7 @@
    "lastPlayed": "2023-10-13",
    "achievements": {
     "earned": 0,
-    "total": 55
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -4516,7 +4513,7 @@
    "lastPlayed": "2025-05-04",
    "achievements": {
     "earned": 0,
-    "total": 55
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -4543,7 +4540,7 @@
    "lastPlayed": "2022-03-09",
    "achievements": {
     "earned": 0,
-    "total": 23
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -4782,7 +4779,7 @@
    "lastPlayed": "2015-07-31",
    "achievements": {
     "earned": 0,
-    "total": 78
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -4936,6 +4933,26 @@
     "Action & adventure"
    ],
    "releaseDate": "9998-12-30T00:00:00Z"
+  },
+  {
+   "titleId": "181531661",
+   "name": "Banjo-Tooie",
+   "devices": [
+    "XboxOne",
+    "XboxSeries"
+   ],
+   "image": "https://store-images.s-microsoft.com/image/apps.2699.63435052096425467.cd1eef72-5707-4f2b-807d-ab3c5baf858c.9ebaa8fc-f1bf-49e8-93fd-62833dbb6b26",
+   "lastPlayed": "2021-09-24",
+   "achievements": null,
+   "gamerscore": null,
+   "minutesPlayed": 2,
+   "developer": "4J Studios",
+   "publisher": "Microsoft Studios",
+   "genres": [
+    "Action & adventure",
+    "Classics"
+   ],
+   "releaseDate": "2010-06-23T00:00:00Z"
   },
   {
    "titleId": "1816857734",
@@ -5545,7 +5562,7 @@
    "lastPlayed": "2021-08-14",
    "achievements": {
     "earned": 0,
-    "total": 30
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -5641,7 +5658,7 @@
    "lastPlayed": "2025-05-24",
    "achievements": {
     "earned": 0,
-    "total": 38
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -5694,7 +5711,7 @@
    "lastPlayed": "2017-08-14",
    "achievements": {
     "earned": 0,
-    "total": 45
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6024,7 +6041,7 @@
    "lastPlayed": "2022-01-16",
    "achievements": {
     "earned": 0,
-    "total": 10
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6070,7 +6087,7 @@
    "lastPlayed": "2023-10-13",
    "achievements": {
     "earned": 0,
-    "total": 40
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6178,7 +6195,7 @@
    "lastPlayed": "2020-07-06",
    "achievements": {
     "earned": 0,
-    "total": 64
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6466,7 +6483,7 @@
    "lastPlayed": "2022-02-20",
    "achievements": {
     "earned": 0,
-    "total": 82
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6519,7 +6536,7 @@
    "lastPlayed": "2021-02-22",
    "achievements": {
     "earned": 0,
-    "total": 33
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6664,7 +6681,7 @@
    "lastPlayed": "2021-08-01",
    "achievements": {
     "earned": 0,
-    "total": 15
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6716,7 +6733,7 @@
    "lastPlayed": "2018-06-23",
    "achievements": {
     "earned": 0,
-    "total": 50
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6741,7 +6758,7 @@
    "lastPlayed": "2020-07-09",
    "achievements": {
     "earned": 0,
-    "total": 30
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6920,7 +6937,7 @@
    "lastPlayed": "2022-06-11",
    "achievements": {
     "earned": 0,
-    "total": 13
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -6995,7 +7012,7 @@
    "lastPlayed": "2017-03-19",
    "achievements": {
     "earned": 0,
-    "total": 10
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -7104,7 +7121,7 @@
    "lastPlayed": "2026-05-25",
    "achievements": {
     "earned": 0,
-    "total": 82
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -7399,7 +7416,7 @@
    "lastPlayed": "2022-05-31",
    "achievements": {
     "earned": 0,
-    "total": 54
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -7651,7 +7668,7 @@
    "lastPlayed": "2021-02-21",
    "achievements": {
     "earned": 0,
-    "total": 30
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -7859,7 +7876,7 @@
    "lastPlayed": "2019-11-27",
    "achievements": {
     "earned": 0,
-    "total": 49
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -7958,7 +7975,7 @@
    "lastPlayed": "2018-12-26",
    "achievements": {
     "earned": 0,
-    "total": 50
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -8003,7 +8020,7 @@
    "lastPlayed": "2021-11-27",
    "achievements": {
     "earned": 0,
-    "total": 50
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -8087,7 +8104,7 @@
    "lastPlayed": "2018-06-24",
    "achievements": {
     "earned": 0,
-    "total": 62
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -8547,7 +8564,7 @@
    "lastPlayed": "2019-04-13",
    "achievements": {
     "earned": 0,
-    "total": 36
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -8741,7 +8758,7 @@
    "lastPlayed": "2016-03-06",
    "achievements": {
     "earned": 0,
-    "total": 44
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9017,7 +9034,7 @@
    "lastPlayed": "2014-06-09",
    "achievements": {
     "earned": 0,
-    "total": 491
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9118,7 +9135,7 @@
    "lastPlayed": "2017-10-23",
    "achievements": {
     "earned": 0,
-    "total": 17
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9248,7 +9265,7 @@
    "lastPlayed": "2015-08-06",
    "achievements": {
     "earned": 0,
-    "total": 33
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9315,6 +9332,25 @@
    "releaseDate": "2014-02-18T00:00:00Z"
   },
   {
+   "titleId": "680908276",
+   "name": "Viva Piñata: TIP",
+   "devices": [
+    "XboxOne",
+    "XboxSeries"
+   ],
+   "image": "https://store-images.s-microsoft.com/image/apps.42578.69994979850431868.bf1fb51b-7ad5-42ff-aa9e-ab61e7198453.553d7fa3-7845-4071-bd9e-134ad5000e52",
+   "lastPlayed": "2015-06-16",
+   "achievements": null,
+   "gamerscore": null,
+   "minutesPlayed": 35,
+   "developer": "Rare Ltd.",
+   "publisher": "Microsoft Game Studios",
+   "genres": [
+    "Family & kids"
+   ],
+   "releaseDate": "2008-09-11T00:00:00Z"
+  },
+  {
    "titleId": "680942588",
    "name": "STAR WARS Jedi: Fallen Order™",
    "devices": [
@@ -9325,7 +9361,7 @@
    "lastPlayed": "2021-06-20",
    "achievements": {
     "earned": 0,
-    "total": 39
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9377,7 +9413,7 @@
    "lastPlayed": "2015-11-16",
    "achievements": {
     "earned": 0,
-    "total": 15
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9390,6 +9426,22 @@
     "Action & adventure"
    ],
    "releaseDate": "2015-11-16T00:00:00Z"
+  },
+  {
+   "titleId": "704208617",
+   "name": "Xbox App on PC",
+   "devices": [
+    "Win32"
+   ],
+   "image": "",
+   "lastPlayed": "2026-04-18",
+   "achievements": null,
+   "gamerscore": null,
+   "minutesPlayed": null,
+   "developer": null,
+   "publisher": null,
+   "genres": [],
+   "releaseDate": null
   },
   {
    "titleId": "705006443",
@@ -9535,7 +9587,7 @@
    "lastPlayed": "2018-04-15",
    "achievements": {
     "earned": 0,
-    "total": 35
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9587,7 +9639,7 @@
    "lastPlayed": "2018-06-09",
    "achievements": {
     "earned": 0,
-    "total": 130
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9752,7 +9804,7 @@
    "lastPlayed": "2015-10-11",
    "achievements": {
     "earned": 0,
-    "total": 51
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9777,7 +9829,7 @@
    "lastPlayed": "2020-07-06",
    "achievements": {
     "earned": 0,
-    "total": 43
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -9953,7 +10005,7 @@
    "lastPlayed": "2021-01-03",
    "achievements": {
     "earned": 0,
-    "total": 47
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -10112,7 +10164,7 @@
    "lastPlayed": "2018-03-01",
    "achievements": {
     "earned": 0,
-    "total": 26
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -10163,7 +10215,7 @@
    "lastPlayed": "2024-04-13",
    "achievements": {
     "earned": 0,
-    "total": 10
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -10290,7 +10342,7 @@
    "lastPlayed": "2020-06-25",
    "achievements": {
     "earned": 0,
-    "total": 27
+    "total": 0
    },
    "gamerscore": {
     "earned": 0,
@@ -10395,6 +10447,25 @@
     "Role playing"
    ],
    "releaseDate": "2014-11-18T00:00:00Z"
+  },
+  {
+   "titleId": "979290592",
+   "name": "Call of Juarez: The Cartel",
+   "devices": [
+    "XboxOne",
+    "XboxSeries"
+   ],
+   "image": "https://store-images.s-microsoft.com/image/apps.11636.71162245280609796.2e57ace7-7138-4d14-9f26-1d3bf49a6957.8dd53549-5cf2-47ca-9382-b8db75423cb6",
+   "lastPlayed": "2020-12-28",
+   "achievements": null,
+   "gamerscore": null,
+   "minutesPlayed": 10,
+   "developer": "Techland",
+   "publisher": "Techland Publishing",
+   "genres": [
+    "Shooter"
+   ],
+   "releaseDate": "2011-05-20T00:00:00Z"
   }
  ]
 }
