@@ -3,7 +3,7 @@ import status from '../../data/generated/sync-status.json';
 import nintendo from '../../data/nintendo.json';
 import canonical from '../../data/games-canonical.json';
 import overrides from '../../data/games-overrides.json';
-import { buildGames, cleanName, libraryStats, platformName, type CanonicalGame, type Edition, type Overrides } from './arcade';
+import { buildGames, cleanName, libraryStats, platformName, slugify, type CanonicalGame, type Edition, type Overrides } from './arcade';
 
 const xboxEditions: Edition[] = xbox.titles.map((title) => ({
   source: 'xbox',
@@ -21,23 +21,29 @@ const xboxEditions: Edition[] = xbox.titles.map((title) => ({
   releaseDate: title.releaseDate,
 }));
 
+/** One hand-entered game in data/nintendo.json. Only `name` is required. */
 interface NintendoEntry {
-  id: string;
   name: string;
-  platform: string;
+  /** Defaults to a slug of the name. Set it only if two entries share a name. */
+  id?: string;
+  /** "Nintendo Switch" (the default) or "Nintendo Switch 2". */
+  platform?: string;
+  /** Total hours, as shown on the console or in the Nintendo Store app. Leave out if unknown. */
+  hours?: number;
+  /** YYYY-MM-DD. Leave out if unknown. */
   lastPlayed?: string;
-  minutesPlayed?: number;
+  /** Path to a cover under public/, such as "/covers/nintendo/zelda.jpg". */
   image?: string;
 }
 
 const nintendoEditions: Edition[] = (nintendo as NintendoEntry[]).map((entry) => ({
   source: 'nintendo',
-  sourceId: entry.id,
+  sourceId: entry.id ?? slugify(entry.name),
   name: entry.name,
-  platforms: [entry.platform],
+  platforms: [entry.platform ?? 'Nintendo Switch'],
   image: entry.image ?? null,
   lastPlayed: entry.lastPlayed ?? null,
-  minutesPlayed: entry.minutesPlayed ?? null,
+  minutesPlayed: entry.hours === undefined ? null : Math.round(entry.hours * 60),
   achievements: null,
   gamerscore: null,
   developer: null,
