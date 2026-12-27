@@ -36,7 +36,7 @@ const makers = [...new Set([first.developer, first.publisher].filter(Boolean))].
         game.playtime.known === 0
           ? 'Unknown'
           : `${game.playtime.complete ? '' : 'At least '}${formatHours(game.playtime.minutes)}${
-              game.playtime.complete ? '' : ` (${game.editions.length - game.playtime.known} of ${game.editions.length} editions don't report it)`
+              game.playtime.known < game.editions.length ? ` (${game.editions.length - game.playtime.known} of ${game.editions.length} editions don't report it)` : ''
             }`
       }
     </dd>
@@ -60,7 +60,7 @@ const makers = [...new Set([first.developer, first.publisher].filter(Boolean))].
               <strong>{edition.name}</strong>
               <span class="muted">{edition.platforms.join(', ') || 'Platform unknown'}</span>
               <span class="label">
-                {edition.minutesPlayed === null ? 'time unknown' : formatHours(edition.minutesPlayed)}
+                {edition.minutesPlayed === null ? 'time unknown' : `${edition.minutesAreMinimum ? 'at least ' : ''}${formatHours(edition.minutesPlayed)}`}
                 {edition.gamerscore && ` · ${edition.gamerscore.earned}/${edition.gamerscore.total} G`}
                 {edition.lastPlayed && ` · ${date(edition.lastPlayed)}`}
               </span>

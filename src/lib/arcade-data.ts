@@ -44,6 +44,8 @@ const nintendoEditions: Edition[] = (nintendo as NintendoEntry[]).map((entry) =>
   image: entry.image ?? null,
   lastPlayed: entry.lastPlayed ?? null,
   minutesPlayed: entry.hours === undefined ? null : Math.round(entry.hours * 60),
+  // Nintendo only ever reports "N hr or more".
+  minutesAreMinimum: entry.hours !== undefined,
   achievements: null,
   gamerscore: null,
   developer: null,

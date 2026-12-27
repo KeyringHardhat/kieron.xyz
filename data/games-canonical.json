@@ -12,6 +12,10 @@
       "1480659447",
       "1739947436",
       "1810924247"
+    ],
+    "nintendo": [
+      "minecraft-switch",
+      "minecraft-switch-2"
     ]
   },
   {
@@ -37,6 +41,9 @@
     "xbox": [
       "1161890066",
       "1745473085"
+    ],
+    "nintendo": [
+      "portal-2-switch"
     ]
   },
   {
@@ -102,6 +109,9 @@
     "xbox": [
       "1635723607",
       "94618376"
+    ],
+    "nintendo": [
+      "overwatch-switch"
     ]
   },
   {
@@ -142,6 +152,9 @@
     "xbox": [
       "1757939507",
       "306230746"
+    ],
+    "nintendo": [
+      "stardew-valley-switch-2"
     ]
   },
   {
@@ -174,6 +187,10 @@
     "xbox": [
       "1820250788",
       "267695549"
+    ],
+    "nintendo": [
+      "fortnite-switch",
+      "fortnite-switch-2"
     ]
   },
   {
@@ -182,6 +199,9 @@
     "xbox": [
       "1820448821",
       "222473492"
+    ],
+    "nintendo": [
+      "cyberpunk-2077-ultimate-edition-switch-2"
     ]
   },
   {
@@ -230,6 +250,117 @@
     "xbox": [
       "2140933132",
       "558797228"
+    ]
+  },
+  {
+    "id": "supermarket-simulator",
+    "name": "Supermarket Simulator",
+    "xbox": [
+      "1620297175"
+    ],
+    "nintendo": [
+      "supermarket-simulator-switch-2"
+    ]
+  },
+  {
+    "id": "apex-legends",
+    "name": "Apex Legends",
+    "xbox": [
+      "175227487"
+    ],
+    "nintendo": [
+      "apex-legends-switch-2"
+    ]
+  },
+  {
+    "id": "hogwarts-legacy",
+    "name": "Hogwarts Legacy",
+    "xbox": [
+      "2034320526"
+    ],
+    "nintendo": [
+      "hogwarts-legacy-switch",
+      "hogwarts-legacy-switch-2"
+    ]
+  },
+  {
+    "id": "no-mans-sky",
+    "name": "No Man's Sky",
+    "xbox": [
+      "964706972"
+    ],
+    "nintendo": [
+      "no-mans-sky-switch-2"
+    ]
+  },
+  {
+    "id": "untitled-goose-game",
+    "name": "Untitled Goose Game",
+    "xbox": [
+      "1840411466"
+    ],
+    "nintendo": [
+      "untitled-goose-game-switch"
+    ]
+  },
+  {
+    "id": "undertale",
+    "name": "Undertale",
+    "xbox": [
+      "1660320477"
+    ],
+    "nintendo": [
+      "undertale-switch"
+    ]
+  },
+  {
+    "id": "fall-guys",
+    "name": "Fall Guys",
+    "xbox": [
+      "2013614379"
+    ],
+    "nintendo": [
+      "fall-guys-switch"
+    ]
+  },
+  {
+    "id": "among-us",
+    "name": "Among Us",
+    "xbox": [
+      "1992453063"
+    ],
+    "nintendo": [
+      "among-us-switch"
+    ]
+  },
+  {
+    "id": "donut-county",
+    "name": "Donut County",
+    "xbox": [
+      "1916758859"
+    ],
+    "nintendo": [
+      "donut-county-switch"
+    ]
+  },
+  {
+    "id": "bear-and-breakfast",
+    "name": "Bear and Breakfast",
+    "xbox": [
+      "1718332856"
+    ],
+    "nintendo": [
+      "bear-breakfast-switch"
+    ]
+  },
+  {
+    "id": "slime-rancher",
+    "name": "Slime Rancher",
+    "xbox": [
+      "625948041"
+    ],
+    "nintendo": [
+      "slime-rancher-plortable-edition-switch"
     ]
   }
 ]

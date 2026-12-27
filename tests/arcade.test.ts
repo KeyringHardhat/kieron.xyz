@@ -44,6 +44,11 @@ describe('buildGames', () => {
     expect(minecraft.playtime).toEqual({ minutes: 720, known: 2, complete: false });
   });
 
+  it('treats a lower-bound figure as incomplete even when every edition reports time', () => {
+    const [game] = buildGames([edition('9', 'Animal Crossing', { minutesPlayed: 600, minutesAreMinimum: true })], [], none);
+    expect(game.playtime).toEqual({ minutes: 600, known: 1, complete: false });
+  });
+
   it('never merges titles that only share a name', () => {
     const portals = games.filter((game) => game.name === 'Portal 2');
     expect(portals).toHaveLength(2);

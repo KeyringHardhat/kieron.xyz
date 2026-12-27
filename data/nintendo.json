@@ -1,1 +1,446 @@
-[]
+[
+  {
+    "name": "The Legend of Zelda: Ocarina of Time",
+    "id": "the-legend-of-zelda-ocarina-of-time-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 20,
+    "lastPlayed": "2026-12-26"
+  },
+  {
+    "name": "Minecraft",
+    "id": "minecraft-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 10,
+    "lastPlayed": "2026-12-26"
+  },
+  {
+    "name": "Supermarket Simulator",
+    "id": "supermarket-simulator-switch-2",
+    "platform": "Nintendo Switch 2",
+    "lastPlayed": "2026-11-15"
+  },
+  {
+    "name": "Animal Crossing: New Horizons",
+    "id": "animal-crossing-new-horizons-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 175,
+    "lastPlayed": "2026-10-10"
+  },
+  {
+    "name": "Is This Seat Taken?",
+    "id": "is-this-seat-taken-switch",
+    "platform": "Nintendo Switch",
+    "hours": 1,
+    "lastPlayed": "2026-10-10"
+  },
+  {
+    "name": "Pokémon Pokopia",
+    "id": "pokemon-pokopia-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 65,
+    "lastPlayed": "2026-10-10"
+  },
+  {
+    "name": "Fortnite",
+    "id": "fortnite-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 20,
+    "lastPlayed": "2026-08-30"
+  },
+  {
+    "name": "Splatoon Raiders",
+    "id": "splatoon-raiders-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 6,
+    "lastPlayed": "2026-08-02"
+  },
+  {
+    "name": "Mario Kart Live: Home Circuit",
+    "id": "mario-kart-live-home-circuit-switch",
+    "platform": "Nintendo Switch",
+    "hours": 3,
+    "lastPlayed": "2026-04-07"
+  },
+  {
+    "name": "Minecraft",
+    "id": "minecraft-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2026-03-17"
+  },
+  {
+    "name": "Stardew Valley",
+    "id": "stardew-valley-switch-2",
+    "platform": "Nintendo Switch 2",
+    "lastPlayed": "2026-03-07"
+  },
+  {
+    "name": "The Legend of Zelda: Breath of the Wild",
+    "id": "the-legend-of-zelda-breath-of-the-wild-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 55,
+    "lastPlayed": "2026-02-22"
+  },
+  {
+    "name": "Mario Kart World",
+    "id": "mario-kart-world-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 9,
+    "lastPlayed": "2026-01-13"
+  },
+  {
+    "name": "Metroid Prime 4: Beyond",
+    "id": "metroid-prime-4-beyond-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 1,
+    "lastPlayed": "2025-12-14"
+  },
+  {
+    "name": "Super Mario Odyssey",
+    "id": "super-mario-odyssey-switch",
+    "platform": "Nintendo Switch",
+    "hours": 10,
+    "lastPlayed": "2025-10-26"
+  },
+  {
+    "name": "Kirby and the Forgotten Land",
+    "id": "kirby-and-the-forgotten-land-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 4,
+    "lastPlayed": "2025-09-13"
+  },
+  {
+    "name": "Dragon Quest III HD-2D Remake",
+    "id": "dragon-quest-iii-hd-2d-remake-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2025-09-11"
+  },
+  {
+    "name": "The Legend of Zelda: Tears of the Kingdom",
+    "id": "the-legend-of-zelda-tears-of-the-kingdom-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 125,
+    "lastPlayed": "2025-08-23"
+  },
+  {
+    "name": "Cyberpunk 2077: Ultimate Edition",
+    "id": "cyberpunk-2077-ultimate-edition-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 2,
+    "lastPlayed": "2025-08-16"
+  },
+  {
+    "name": "ISLANDERS",
+    "id": "islanders-switch",
+    "platform": "Nintendo Switch",
+    "hours": 2,
+    "lastPlayed": "2025-08-05"
+  },
+  {
+    "name": "Apex Legends",
+    "id": "apex-legends-switch-2",
+    "platform": "Nintendo Switch 2",
+    "lastPlayed": "2025-08-05"
+  },
+  {
+    "name": "Nintendo GameCube – Nintendo Classics",
+    "id": "nintendo-gamecube-nintendo-classics-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 1,
+    "lastPlayed": "2025-08-03"
+  },
+  {
+    "name": "The Legend of Zelda: Link's Awakening",
+    "id": "the-legend-of-zelda-links-awakening-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2025-08-03"
+  },
+  {
+    "name": "Donkey Kong Bananza",
+    "id": "donkey-kong-bananza-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 20,
+    "lastPlayed": "2025-08-03"
+  },
+  {
+    "name": "Hogwarts Legacy",
+    "id": "hogwarts-legacy-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 2,
+    "lastPlayed": "2025-06-21"
+  },
+  {
+    "name": "No Man's Sky",
+    "id": "no-mans-sky-switch-2",
+    "platform": "Nintendo Switch 2",
+    "hours": 1,
+    "lastPlayed": "2025-06-13"
+  },
+  {
+    "name": "Hogwarts Legacy",
+    "id": "hogwarts-legacy-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2025-06-06"
+  },
+  {
+    "name": "Pokémon Legends: Arceus",
+    "id": "pokemon-legends-arceus-switch",
+    "platform": "Nintendo Switch",
+    "hours": 7,
+    "lastPlayed": "2025-06-06"
+  },
+  {
+    "name": "Captain Toad: Treasure Tracker",
+    "id": "captain-toad-treasure-tracker-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2025-06-05"
+  },
+  {
+    "name": "Super Mario 3D All-Stars",
+    "id": "super-mario-3d-all-stars-switch",
+    "platform": "Nintendo Switch",
+    "hours": 1,
+    "lastPlayed": "2025-06-05"
+  },
+  {
+    "name": "Thank Goodness You're Here!",
+    "id": "thank-goodness-youre-here-switch",
+    "platform": "Nintendo Switch",
+    "hours": 4,
+    "lastPlayed": "2025-06-05"
+  },
+  {
+    "name": "Sid Meier's Civilization VII",
+    "id": "sid-meiers-civilization-vii-switch-2",
+    "platform": "Nintendo Switch 2",
+    "lastPlayed": "2025-06-05"
+  },
+  {
+    "name": "MainFrames",
+    "id": "mainframes-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2025-03-08"
+  },
+  {
+    "name": "Super Nintendo Entertainment System – Nintendo Classics",
+    "id": "super-nintendo-entertainment-system-nintendo-classics-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2025-03-08"
+  },
+  {
+    "name": "Game Boy – Nintendo Classics",
+    "id": "game-boy-nintendo-classics-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2025-03-08"
+  },
+  {
+    "name": "MySims",
+    "id": "mysims-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2025-03-08"
+  },
+  {
+    "name": "LEGO Horizon Adventures",
+    "id": "lego-horizon-adventures-switch",
+    "platform": "Nintendo Switch",
+    "hours": 7,
+    "lastPlayed": "2025-03-02"
+  },
+  {
+    "name": "Mario Kart 8 Deluxe",
+    "id": "mario-kart-8-deluxe-switch",
+    "platform": "Nintendo Switch",
+    "hours": 7,
+    "lastPlayed": "2025-01-27"
+  },
+  {
+    "name": "Need for Speed Hot Pursuit Remastered",
+    "id": "need-for-speed-hot-pursuit-remastered-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2024-12-30"
+  },
+  {
+    "name": "The Legend of Zelda: Echoes of Wisdom",
+    "id": "the-legend-of-zelda-echoes-of-wisdom-switch",
+    "platform": "Nintendo Switch",
+    "hours": 20,
+    "lastPlayed": "2024-12-30"
+  },
+  {
+    "name": "The Game of Life 2",
+    "id": "the-game-of-life-2-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2024-07-25"
+  },
+  {
+    "name": "Nintendo 64 – Nintendo Classics",
+    "id": "nintendo-64-nintendo-classics-switch",
+    "platform": "Nintendo Switch",
+    "hours": 1,
+    "lastPlayed": "2024-03-16"
+  },
+  {
+    "name": "Phoenix Wright: Ace Attorney Trilogy",
+    "id": "phoenix-wright-ace-attorney-trilogy-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2024-02-03"
+  },
+  {
+    "name": "Untitled Goose Game",
+    "id": "untitled-goose-game-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2024-01-30"
+  },
+  {
+    "name": "Portal 2",
+    "id": "portal-2-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2024-01-26"
+  },
+  {
+    "name": "Bear & Breakfast",
+    "id": "bear-breakfast-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2024-01-15"
+  },
+  {
+    "name": "Undertale",
+    "id": "undertale-switch",
+    "platform": "Nintendo Switch",
+    "hours": 1,
+    "lastPlayed": "2023-09-24"
+  },
+  {
+    "name": "Pikmin 1",
+    "id": "pikmin-1-switch",
+    "platform": "Nintendo Switch",
+    "hours": 7,
+    "lastPlayed": "2023-07-07"
+  },
+  {
+    "name": "LEGO Star Wars: The Skywalker Saga",
+    "id": "lego-star-wars-the-skywalker-saga-switch",
+    "platform": "Nintendo Switch",
+    "hours": 2,
+    "lastPlayed": "2023-04-30"
+  },
+  {
+    "name": "Super Mario 3D World + Bowser's Fury",
+    "id": "super-mario-3d-world-bowsers-fury-switch",
+    "platform": "Nintendo Switch",
+    "hours": 5,
+    "lastPlayed": "2023-04-30"
+  },
+  {
+    "name": "Game Boy Advance – Nintendo Classics",
+    "id": "game-boy-advance-nintendo-classics-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2023-02-09"
+  },
+  {
+    "name": "Overwatch",
+    "id": "overwatch-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2022-10-05"
+  },
+  {
+    "name": "Super Smash Bros. Ultimate",
+    "id": "super-smash-bros-ultimate-switch",
+    "platform": "Nintendo Switch",
+    "hours": 1,
+    "lastPlayed": "2022-07-18"
+  },
+  {
+    "name": "Fall Guys",
+    "id": "fall-guys-switch",
+    "platform": "Nintendo Switch",
+    "hours": 1,
+    "lastPlayed": "2022-06-28"
+  },
+  {
+    "name": "Nintendo Entertainment System – Nintendo Classics",
+    "id": "nintendo-entertainment-system-nintendo-classics-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2022-03-05"
+  },
+  {
+    "name": "Among Us",
+    "id": "among-us-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2022-02-03"
+  },
+  {
+    "name": "Brunch Club",
+    "id": "brunch-club-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2022-01-16"
+  },
+  {
+    "name": "Urban Flow",
+    "id": "urban-flow-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2021-12-27"
+  },
+  {
+    "name": "Fortnite",
+    "id": "fortnite-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2021-12-27"
+  },
+  {
+    "name": "SEGA Mega Drive – Nintendo Classics",
+    "id": "sega-mega-drive-nintendo-classics-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2021-10-27"
+  },
+  {
+    "name": "Haven Park",
+    "id": "haven-park-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2021-10-10"
+  },
+  {
+    "name": "Donut County",
+    "id": "donut-county-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2021-10-09"
+  },
+  {
+    "name": "Wonder Boy: The Dragon's Trap",
+    "id": "wonder-boy-the-dragons-trap-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2021-10-08"
+  },
+  {
+    "name": "Splatoon 2",
+    "id": "splatoon-2-switch",
+    "platform": "Nintendo Switch",
+    "hours": 2,
+    "lastPlayed": "2021-09-26"
+  },
+  {
+    "name": "PAC-MAN 99",
+    "id": "pac-man-99-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2021-09-24"
+  },
+  {
+    "name": "Slime Rancher: Plortable Edition",
+    "id": "slime-rancher-plortable-edition-switch",
+    "platform": "Nintendo Switch",
+    "hours": 1,
+    "lastPlayed": "2021-08-12"
+  },
+  {
+    "name": "Game Builder Garage",
+    "id": "game-builder-garage-switch",
+    "platform": "Nintendo Switch",
+    "hours": 1,
+    "lastPlayed": "2021-06-15"
+  },
+  {
+    "name": "Pizza Parking",
+    "id": "pizza-parking-switch",
+    "platform": "Nintendo Switch",
+    "lastPlayed": "2021-06-08"
+  }
+]

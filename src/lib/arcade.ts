@@ -9,6 +9,8 @@ export interface Edition {
   lastPlayed: string | null;
   /** null means the source does not report it. It is never treated as zero. */
   minutesPlayed: number | null;
+  /** True when the source only gives a lower bound (Nintendo shows "20 hr or more"). */
+  minutesAreMinimum?: boolean;
   achievements: { earned: number; total: number } | null;
   gamerscore: { earned: number; total: number } | null;
   developer: string | null;
@@ -110,7 +112,8 @@ function toGame(slug: string, name: string, editions: Edition[], rating: number 
     playtime: {
       minutes: timed.reduce((sum, edition) => sum + edition.minutesPlayed!, 0),
       known: timed.length,
-      complete: timed.length === sorted.length,
+      // Exact only when every edition reports playtime and none of the figures is a lower bound.
+      complete: timed.length === sorted.length && !timed.some((edition) => edition.minutesAreMinimum),
     },
     gamerscore: scored.length
       ? {
