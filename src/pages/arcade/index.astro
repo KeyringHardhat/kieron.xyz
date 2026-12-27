@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { cover, formatHours } from '../../lib/arcade';
+import Cover from '../../components/Cover.astro';
+import { formatHours, mostPlayed } from '../../lib/arcade';
 import { games, gamertag, hallOfFame, stats, syncedAt, xboxSyncFailing } from '../../lib/arcade-data';
 
 const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const hours = (game: (typeof games)[number]) => `${game.playtime.complete ? '' : 'at least '}${formatHours(game.playtime.minutes)}`;
 const recent = games.filter((game) => game.lastPlayed).slice(0, 6);
-const platforms = stats.byPlatform.map((entry) => entry.platform);
+const top = mostPlayed(games, 10);
 ---
 
 <Base title="Arcade" description="What Kieron plays: his games library across Xbox, PC and Nintendo.">
@@ -33,24 +35,40 @@ const platforms = stats.byPlatform.map((entry) => entry.platform);
   }
 
   <section>
-    <h2>Playing lately</h2>
-    <ol class="recent plain-list">
+    <h2>Last played</h2>
+    <ol class="rows plain-list">
       {
         recent.map((game) => (
           <li>
             <a href={`/arcade/${game.slug}/`}>
-              {game.image ? (
-                <img src={cover(game.image, 128)} alt="" width="64" height="64" loading="lazy" decoding="async" />
-              ) : (
-                <span class="no-cover" aria-hidden="true" />
-              )}
+              <Cover name={game.name} image={game.image} size={64} eager />
               <span>
                 <strong>{game.name}</strong>
                 <span class="muted">
                   {game.platforms.join(', ')}
-                  {game.playtime.known > 0 && ` · ${game.playtime.complete ? '' : 'at least '}${formatHours(game.playtime.minutes)}`}
+                  {game.playtime.known > 0 && ` · ${hours(game)}`}
                 </span>
                 <span class="label">{date(game.lastPlayed!)}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section>
+    <h2>Most played</h2>
+    <ol class="rows rows--ranked plain-list">
+      {
+        top.map((game, index) => (
+          <li>
+            <a href={`/arcade/${game.slug}/`}>
+              <Cover name={game.name} image={game.image} size={64} />
+              <span>
+                <span class="label">No. {index + 1}</span>
+                <strong>{game.name}</strong>
+                <span class="muted">{hours(game)}</span>
               </span>
             </a>
           </li>
@@ -63,14 +81,14 @@ const platforms = stats.byPlatform.map((entry) => entry.platform);
     hallOfFame.length > 0 && (
       <section>
         <h2>Hall of fame</h2>
-        <ul class="recent plain-list">
+        <ul class="rows plain-list">
           {hallOfFame.map(({ entry, note }) => (
             <li>
               <a href={`/arcade/${entry!.slug}/`}>
-                {entry!.image && <img src={cover(entry!.image, 128)} alt="" width="64" height="64" loading="lazy" />}
+                <Cover name={entry!.name} image={entry!.image} size={64} />
                 <span>
                   <strong>{entry!.name}</strong>
-                  <span class="muted">{note}</span>
+                  <span class="muted">{note || (entry!.playtime.known > 0 ? hours(entry!) : entry!.platforms.join(', '))}</span>
                 </span>
               </a>
             </li>
@@ -82,61 +100,90 @@ const platforms = stats.byPlatform.map((entry) => entry.platform);
 
   <section>
     <h2>The shelf</h2>
-    <p class="filters" hidden>
-      <button type="button" data-platform="" aria-pressed="true">All</button>
-      {
-        stats.byPlatform.map((entry) => (
-          <button type="button" data-platform={entry.platform} aria-pressed="false">
-            {entry.platform} <span class="muted">{entry.games}</span>
-          </button>
-        ))
-      }
-    </p>
+    <form class="controls" role="search" hidden>
+      <label>
+        <span class="label">Find</span>
+        <input type="search" name="q" placeholder="Minecraft" autocomplete="off" />
+      </label>
+      <label>
+        <span class="label">Sort</span>
+        <select name="sort">
+          <option value="recent">Last played</option>
+          <option value="hours">Most played</option>
+          <option value="name">A to Z</option>
+        </select>
+      </label>
+      <label>
+        <span class="label">Platform</span>
+        <select name="platform">
+          <option value="">All ({stats.games})</option>
+          {stats.byPlatform.map((entry) => <option value={entry.platform}>{`${entry.platform} (${entry.games})`}</option>)}
+        </select>
+      </label>
+    </form>
+    <p class="count label" aria-live="polite"></p>
     <ul class="shelf plain-list">
       {
-        games.map((game) => (
-          <li data-platforms={game.platforms.join('|')}>
+        games.map((game, index) => (
+          <li
+            data-name={game.name.toLowerCase()}
+            data-platforms={game.platforms.join('|')}
+            data-minutes={game.playtime.known > 0 ? game.playtime.minutes : -1}
+            data-order={index}
+          >
             <a href={`/arcade/${game.slug}/`} title={game.name}>
-              {game.image ? (
-                <img src={cover(game.image, 192)} alt="" width="96" height="96" loading="lazy" decoding="async" />
-              ) : (
-                <span class="no-cover" aria-hidden="true" />
-              )}
+              <Cover name={game.name} image={game.image} size={96} />
               <span class="shelf-name">{game.name}</span>
             </a>
           </li>
         ))
       }
     </ul>
+    <p class="none muted" hidden>No games match.</p>
   </section>
 
-  <p class="label" style="margin-top:3rem">
-    {gamertag} on Xbox Live · last change synced {date(syncedAt)} · platforms: {platforms.join(', ')}
-  </p>
+  <p class="label" style="margin-top:3rem">{gamertag} on Xbox Live · last change synced {date(syncedAt)}</p>
 </Base>
 
 <script>
-  const bar = document.querySelector<HTMLElement>('.filters');
-  if (bar) {
-    bar.hidden = false;
-    const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button')];
-    const items = [...document.querySelectorAll<HTMLElement>('.shelf li')];
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        const wanted = button.dataset.platform ?? '';
-        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-        for (const item of items) item.hidden = wanted !== '' && !(item.dataset.platforms ?? '').split('|').includes(wanted);
-      });
-    }
+  const form = document.querySelector<HTMLFormElement>('.controls');
+  const shelf = document.querySelector<HTMLElement>('.shelf');
+  if (form && shelf) {
+    form.hidden = false;
+    const items = [...shelf.querySelectorAll<HTMLElement>('li')];
+    const count = document.querySelector<HTMLElement>('.count')!;
+    const none = document.querySelector<HTMLElement>('.none')!;
+    const sorters: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      recent: (a, b) => Number(a.dataset.order) - Number(b.dataset.order),
+      // Games with unknown playtime go last, in their usual order.
+      hours: (a, b) => Number(b.dataset.minutes) - Number(a.dataset.minutes) || Number(a.dataset.order) - Number(b.dataset.order),
+      name: (a, b) => (a.dataset.name ?? '').localeCompare(b.dataset.name ?? ''),
+    };
+    const apply = () => {
+      const data = new FormData(form);
+      const query = String(data.get('q') ?? '').trim().toLowerCase();
+      const platform = String(data.get('platform') ?? '');
+      let shown = 0;
+      for (const item of [...items].sort(sorters[String(data.get('sort'))] ?? sorters.recent)) {
+        const match = (item.dataset.name ?? '').includes(query) && (platform === '' || (item.dataset.platforms ?? '').split('|').includes(platform));
+        item.hidden = !match;
+        if (match) shown++;
+        shelf.append(item);
+      }
+      none.hidden = shown > 0;
+      count.textContent = shown === items.length ? '' : `${shown} of ${items.length} games`;
+    };
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (event) => event.preventDefault());
   }
 </script>
 
 <style>
-  .recent li {
+  .rows li {
     border-top: 1px solid var(--rule);
   }
 
-  .recent a {
+  .rows a {
     display: grid;
     grid-template-columns: 64px 1fr;
     gap: 0.9rem;
@@ -145,59 +192,52 @@ const platforms = stats.byPlatform.map((entry) => entry.platform);
     text-decoration: none;
   }
 
-  .recent a > span:last-child {
+  .rows a > span:last-child {
     display: grid;
     gap: 0.1rem;
     min-width: 0;
   }
 
-  .recent strong {
+  .rows strong {
     font-family: var(--display);
     font-weight: var(--display-weight);
     font-size: 1.1rem;
     line-height: 1.2;
   }
 
-  .recent a:hover strong {
+  .rows a:hover strong {
     color: var(--accent);
   }
 
-  img,
-  .no-cover {
-    display: block;
-    background: var(--rule);
-    image-rendering: auto;
-  }
-
-  .recent .no-cover {
-    width: 64px;
-    height: 64px;
-  }
-
-  .filters {
+  .controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.6rem 1rem;
+    margin-bottom: 0.6rem;
   }
 
-  .filters button {
+  .controls label {
+    display: grid;
+    gap: 0.2rem;
+    flex: 1 1 9rem;
+  }
+
+  .controls input,
+  .controls select {
     font: inherit;
-    font-size: 0.85rem;
-    color: inherit;
-    background: none;
-    border: 1px solid var(--rule);
-    padding: 0.25rem 0.6rem;
-    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 0.4rem 0.5rem;
+    min-width: 0;
+    width: 100%;
   }
 
-  .filters button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-  }
-
-  .filters button[aria-pressed='true'] .muted {
-    color: inherit;
+  .count {
+    min-height: 1.2rem;
+    margin-bottom: 0.6rem;
   }
 
   .shelf {
@@ -210,14 +250,6 @@ const platforms = stats.byPlatform.map((entry) => entry.platform);
     display: grid;
     gap: 0.35rem;
     text-decoration: none;
-  }
-
-  .shelf img,
-  .shelf .no-cover {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
   }
 
   .shelf-name {

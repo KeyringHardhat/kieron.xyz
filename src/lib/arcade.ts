@@ -58,11 +58,37 @@ const PLATFORM_NAMES: Record<string, string> = {
 
 export const platformName = (device: string) => PLATFORM_NAMES[device] ?? device;
 
+/** Display form of a title: trademark symbols removed, spacing tidied. */
+export function cleanName(name: string): string {
+  return name
+    .replace(/[®™©]/g, '')
+    .replace(/\s+([:,.!?])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/** The release year, or null when missing or a placeholder (Xbox uses dates such as 9998 for unreleased games). */
+export function releaseYear(releaseDate: string | null, now = new Date()): number | null {
+  if (!releaseDate) return null;
+  const year = new Date(releaseDate).getFullYear();
+  return Number.isFinite(year) && year >= 1970 && year <= now.getFullYear() ? year : null;
+}
+
+/** Games with reported playtime, longest first. */
+export function mostPlayed(games: Game[], count: number): Game[] {
+  return games
+    .filter((game) => game.playtime.known > 0)
+    .sort((a, b) => b.playtime.minutes - a.playtime.minutes)
+    .slice(0, count);
+}
+
 export function slugify(name: string): string {
   return name
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+    // Apostrophes vanish ("clancy's" -> "clancys"); everything else non-alphanumeric becomes a hyphen.
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }

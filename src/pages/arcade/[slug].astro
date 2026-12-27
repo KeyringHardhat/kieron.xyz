@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { cover, formatHours } from '../../lib/arcade';
+import Cover from '../../components/Cover.astro';
+import { formatHours, releaseYear } from '../../lib/arcade';
 import { games } from '../../lib/arcade-data';
 
 export function getStaticPaths() {
@@ -10,17 +11,17 @@ export function getStaticPaths() {
 const { game } = Astro.props;
 const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const first = game.editions[0];
-const year = first.releaseDate ? new Date(first.releaseDate).getFullYear() : null;
+const year = releaseYear(first.releaseDate);
 const makers = [...new Set([first.developer, first.publisher].filter(Boolean))].join(' · ');
 ---
 
 <Base title={game.name} description={`${game.name} in Kieron's games library.`}>
   <p class="label"><a href="/arcade/">Arcade</a></p>
   <header class="game-head">
-    {game.image && <img src={cover(game.image, 320)} alt="" width="160" height="160" />}
+    <div class="game-cover"><Cover name={game.name} image={game.image} size={160} eager /></div>
     <div>
       <h1>{game.name}</h1>
-      {makers && <p class="muted">{makers}{year && year > 1990 && ` · ${year}`}</p>}
+      {(makers || year) && <p class="muted">{[makers, year].filter(Boolean).join(' · ')}</p>}
       {first.genres.length > 0 && <p class="label">{first.genres.join(' · ')}</p>}
       {game.rating !== null && <p>My rating: <strong>{game.rating}/5</strong></p>}
     </div>
@@ -82,10 +83,8 @@ const makers = [...new Set([first.developer, first.publisher].filter(Boolean))].
     margin-top: 0.8rem;
   }
 
-  .game-head img {
+  .game-cover {
     width: clamp(6rem, 28vw, 10rem);
-    height: auto;
-    background: var(--rule);
   }
 
   h1 {

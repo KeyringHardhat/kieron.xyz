@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildGames, formatHours, libraryStats, slugify, suggestMerges, type Edition, type Overrides } from '../src/lib/arcade';
+import { buildGames, cleanName, formatHours, libraryStats, mostPlayed, releaseYear, slugify, suggestMerges, type Edition, type Overrides } from '../src/lib/arcade';
 
 const edition = (sourceId: string, name: string, extra: Partial<Edition> = {}): Edition => ({
   source: 'xbox',
@@ -82,8 +82,27 @@ describe('stats and helpers', () => {
     expect(groups[0].map((e) => e.sourceId)).toEqual(['4', '5']);
   });
 
+  it('cleans trademark symbols from names', () => {
+    expect(cleanName('Overwatch®')).toBe('Overwatch');
+    expect(cleanName('STAR WARS™ Battlefront™ II')).toBe('STAR WARS Battlefront II');
+    expect(cleanName('Call of Duty®: WWII')).toBe('Call of Duty: WWII');
+  });
+
+  it('ignores placeholder and missing release years', () => {
+    const now = new Date('2026-12-27');
+    expect(releaseYear('9998-12-31T00:00:00Z', now)).toBeNull();
+    expect(releaseYear(null, now)).toBeNull();
+    expect(releaseYear('2013-11-22T00:00:00Z', now)).toBe(2013);
+  });
+
+  it('ranks most played by known minutes and skips games with none', () => {
+    const top = mostPlayed(buildGames(editions, canonical, none), 5);
+    expect(top.map((game) => game.slug)).toEqual(['minecraft', 'portal-2-4']);
+  });
+
   it('formats', () => {
     expect(slugify('Viva Piñata: Trouble in Paradise')).toBe('viva-pinata-trouble-in-paradise');
+    expect(slugify("Tom Clancy’s The Division")).toBe('tom-clancys-the-division');
     expect(formatHours(45)).toBe('45 min');
     expect(formatHours(90)).toBe('1.5 hours');
     expect(formatHours(22215)).toBe('370 hours');

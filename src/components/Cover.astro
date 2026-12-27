@@ -1,0 +1,58 @@
+---
+import { cover } from '../lib/arcade';
+
+interface Props {
+  name: string;
+  image: string | null;
+  /** Displayed size in CSS px; the image is requested at twice this for sharp screens. */
+  size: number;
+  /** Load straight away instead of when scrolled near. Use for covers at the top of a page. */
+  eager?: boolean;
+}
+
+const { name, image, size, eager = false } = Astro.props;
+// A stand-in for games with no artwork: the name set in the pixel face on a ruled tile.
+const words = name.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean);
+const label = words.slice(0, 4).join(' ');
+---
+
+{
+  image ? (
+    <img class="cover" src={cover(image, size * 2)} alt="" width={size} height={size} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <span class="cover cover--none" aria-hidden="true">
+      <span>{label}</span>
+    </span>
+  )
+}
+
+<style>
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--rule);
+  }
+
+  .cover--none {
+    display: grid;
+    place-items: end start;
+    padding: 0.4rem;
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, var(--accent) 0 0.6rem, transparent 0.6rem) top left / 100% 100% no-repeat,
+      repeating-linear-gradient(0deg, transparent 0 7px, color-mix(in srgb, var(--ink) 8%, transparent) 7px 8px),
+      var(--rule);
+  }
+
+  .cover--none span {
+    font-family: var(--pixel);
+    font-size: 0.6rem;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -3,12 +3,12 @@ import status from '../../data/generated/sync-status.json';
 import nintendo from '../../data/nintendo.json';
 import canonical from '../../data/games-canonical.json';
 import overrides from '../../data/games-overrides.json';
-import { buildGames, libraryStats, platformName, type CanonicalGame, type Edition, type Overrides } from './arcade';
+import { buildGames, cleanName, libraryStats, platformName, type CanonicalGame, type Edition, type Overrides } from './arcade';
 
 const xboxEditions: Edition[] = xbox.titles.map((title) => ({
   source: 'xbox',
   sourceId: title.titleId,
-  name: title.name,
+  name: cleanName(title.name),
   platforms: title.devices.map(platformName),
   image: title.image,
   lastPlayed: title.lastPlayed,
