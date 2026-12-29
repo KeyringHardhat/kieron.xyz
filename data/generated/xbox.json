@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-23T11:29:54.145Z",
+ "syncedAt": "2026-12-29T12:34:27.965Z",
  "gamertag": "KeyringHardhat",
  "titles": [
   {
@@ -6806,16 +6806,16 @@
     "XboxSeries"
    ],
    "image": "https://store-images.s-microsoft.com/image/apps.10572.13714795037479433.563e5346-29e4-492a-a767-4bdeeb012f4d.9f55138a-ed59-46cc-89ad-752f07cc4613",
-   "lastPlayed": "2026-12-20",
+   "lastPlayed": "2026-12-29",
    "achievements": {
-    "earned": 9,
+    "earned": 11,
     "total": 0
    },
    "gamerscore": {
-    "earned": 135,
+    "earned": 155,
     "total": 1000
    },
-   "minutesPlayed": 2862,
+   "minutesPlayed": 3061,
    "developer": "Rockstar Games",
    "publisher": "Rockstar Games",
    "genres": [
@@ -8528,7 +8528,7 @@
    "lastPlayed": "2019-02-03",
    "achievements": null,
    "gamerscore": null,
-   "minutesPlayed": 148,
+   "minutesPlayed": null,
    "developer": "BioWare",
    "publisher": "Electronic Arts",
    "genres": [
